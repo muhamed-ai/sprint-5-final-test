@@ -25,14 +25,14 @@ func (t *Training) Parse(datastring string) (err error) {
 	if len(parts) != 3 {
 		return fmt.Errorf("неверный формат строки: %q", datastring)
 	}
-	steps, err := strconv.Atoi(strings.TrimSpace(parts[0]))
+	steps, err := strconv.Atoi(parts[0])
 	if err != nil {
 		return fmt.Errorf("ошибка количества шагов: %w", err)
 	}
 	if steps <= 0 {
 		return errors.New("количество шагов должно быть больше 0")
 	}
-	duration, err := time.ParseDuration(strings.TrimSpace(parts[2]))
+	duration, err := time.ParseDuration(parts[2])
 	if err != nil {
 		return fmt.Errorf("ошибка длительности: %w", err)
 	}
@@ -41,7 +41,7 @@ func (t *Training) Parse(datastring string) (err error) {
 	}
 
 	t.Steps = steps
-	t.TrainingType = strings.TrimSpace(parts[1])
+	t.TrainingType = parts[1]
 	t.Duration = duration
 	return nil
 }
